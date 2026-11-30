@@ -1,0 +1,20 @@
+@font-face {
+  font-family: "IBM Plex Mono";
+  src: url("process/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2");
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  unicode-range: U+0030-0039;
+}
+
+.step-number,
+.stage__num::before {
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  border-radius: 14px;
+  background-color: #E5F2FC;
+  color: #09599A;
+  font: 400 1rem "IBM Plex Mono", ui-monospace, monospace;
+}

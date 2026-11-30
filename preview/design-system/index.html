@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex,nofollow">
+  <meta name="description" content="Локальный просмотр цветовой системы и компонентов проекта Web.">
+  <title>Новая палитра сайта: черновой просмотр</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip" href="#main">К содержанию</a>
+  <header class="top wrap">
+    <span class="mark" aria-hidden="true"><span></span><span></span><span></span></span>
+    <span class="top__title">Новая палитра сайта</span>
+    <span class="top__status">Черновой просмотр</span>
+  </header>
+  <main id="main">
+    <section class="guide wrap" aria-labelledby="guide-title">
+      <div>
+        <p class="eyebrow eyebrow--blue">Как смотреть этот черновик</p>
+        <h2 id="guide-title">Оцените три вещи</h2>
+        <p>Это пример оформления, а не готовая главная страница. Основной синий взят из вашего проекта landing; тексты пока служат только для показа цвета.</p>
+      </div>
+      <ol>
+        <li><strong>Первый экран.</strong> Нравится ли насыщенный синий рядом с белым фоном?</li>
+        <li><strong>Карточки.</strong> Сочетаются ли голубой, мятный и тёплый оттенки?</li>
+        <li><strong>Акценты.</strong> Хорошо ли читается жёлтая строка «Живой цвет.» на синем фоне?</li>
+      </ol>
+    </section>
+    <section class="hero wrap" aria-labelledby="hero-title">
+      <div class="hero__body">
+        <p class="eyebrow">Пример первого экрана</p>
+        <h1 id="hero-title">Ясная структура.<br><span class="hero__accent">Живой цвет.</span></h1>
+        <p class="hero__lead">Знакомый яркий синий из landing сохраняет характер проекта. Голубой, мятный и тёплый оттенки помогают выделять важное без лишнего шума.</p>
+        <div class="actions">
+          <a class="button button--primary" href="#palette">Смотреть палитру</a>
+          <a class="button button--outline" href="#cards">Смотреть карточки</a>
+        </div>
+      </div>
+      <div class="route" aria-label="Схема: задача, решение, следующий шаг">
+        <div class="route__step"><span class="step-number">01</span><strong>Задача</strong><small>С чего начинаем</small></div>
+        <div class="route__step"><span class="step-number">02</span><strong>Решение</strong><small>Что предлагаем</small></div>
+        <div class="route__step"><span class="step-number">03</span><strong>Шаг</strong><small>Как обратиться</small></div>
+      </div>
+    </section>
+
+    <section class="section wrap" id="cards" aria-labelledby="cards-title">
+      <div class="section__head">
+        <p class="eyebrow eyebrow--blue">Принцип карточек</p>
+        <h2 id="cards-title">У каждой поверхности своя роль</h2>
+        <p>Цвет помогает быстро различать части страницы. Содержание и подписи остаются понятными без цвета.</p>
+      </div>
+      <div class="cards">
+        <article class="card card--plain">
+          <span class="step-number">01</span>
+          <h3>Основная услуга</h3>
+          <p>На белом фоне голубая плашка выделяет номер этапа.</p>
+          <span class="card__tag">Структура</span>
+        </article>
+        <article class="card card--mint">
+          <span class="step-number">02</span>
+          <h3>Полезная деталь</h3>
+          <p>Мятный оттенок выделяет уточнение, которое стоит заметить при выборе.</p>
+          <span class="card__tag">Пояснение</span>
+        </article>
+        <article class="card card--warm">
+          <span class="step-number">03</span>
+          <h3>Следующий шаг</h3>
+          <p>Тёплая поверхность направляет внимание к действию, не заменяя синюю кнопку.</p>
+          <span class="card__tag">Акцент</span>
+        </article>
+      </div>
+    </section>
+
+    <section class="section section--soft" id="palette" aria-labelledby="palette-title">
+      <div class="wrap">
+        <div class="section__head">
+          <p class="eyebrow eyebrow--blue">Цвета для разработки</p>
+          <h2 id="palette-title">Синий задаёт основу</h2>
+          <p>Коды ниже нужны при сборке сайта. Для оценки оформления достаточно первого экрана и карточек.</p>
+        </div>
+        <div class="swatches">
+          <div class="swatch"><span class="swatch__color swatch__color--bright"></span><strong>Синий из landing</strong><code>#1599F5</code></div>
+          <div class="swatch"><span class="swatch__color swatch__color--blue"></span><strong>Синий кнопок</strong><code>#0B72C0</code></div>
+          <div class="swatch"><span class="swatch__color swatch__color--deep"></span><strong>Тёмная поверхность</strong><code>#0B4F80</code></div>
+          <div class="swatch"><span class="swatch__color swatch__color--sky"></span><strong>Голубая поверхность</strong><code>#E5F2FC</code></div>
+          <div class="swatch"><span class="swatch__color swatch__color--mint"></span><strong>Мятная поверхность</strong><code>#D3F0F4</code></div>
+          <div class="swatch"><span class="swatch__color swatch__color--warm"></span><strong>Тёплый акцент</strong><code>#FFC857</code></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="footer wrap">Это проверка визуального направления. Название бренда и тексты публичного сайта ещё не утверждены.</footer>
+</body>
+</html>
