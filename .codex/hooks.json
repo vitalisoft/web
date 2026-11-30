@@ -1,0 +1,28 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|apply_patch",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "node \"C:\\Users\\vital\\work\\Web\\.codex\\hooks\\check-secrets.js\"",
+            "timeout": 10,
+            "statusMessage": "Проверка доступа к секретам"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "powershell.exe -NoProfile -Command \"(New-Object Media.SoundPlayer 'C:\\Windows\\Media\\Windows Notify Calendar.wav').PlaySync()\"",
+            "timeout": 10
+          }
+        ]
+      }
+    ]
+  }
+}
