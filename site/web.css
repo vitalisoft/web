@@ -1,0 +1,71 @@
+/* Дополнения к точной копии стилей landing/styles.css для текущей главной. */
+#services .svc__card{min-height:240px}
+#services .svc__art{right:12px;top:24px;bottom:auto;width:36%}
+#services .svc__action{position:absolute;right:20px;bottom:16px;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:3px 4px 3px 17px;border:1px solid #D4E5F1;border-radius:999px;background:rgba(255,255,255,.96);color:#075D9F;box-shadow:0 6px 16px rgba(11,79,128,.1);font-size:.875rem;font-weight:700;line-height:1;transition:transform .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease}
+#services .svc__action .svc__go{position:static;flex:none;width:36px;height:36px;border:0;background:#E5F2FC;color:#075D9F;transition:transform .25s ease,background-color .25s ease,color .25s ease}
+#services .svc__card:hover .svc__action,#services .svc__card:focus-visible .svc__action{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,79,128,.19)}
+#services .svc__card:not(.svc__card--b):hover .svc__action,#services .svc__card:not(.svc__card--b):focus-visible .svc__action{background:#0B72C0;color:#fff}
+#services .svc__card--b:hover .svc__action,#services .svc__card--b:focus-visible .svc__action{background:#D9F0FF;color:#075D9F;transform:translateY(-4px) scale(1.045);box-shadow:0 12px 26px rgba(0,42,78,.28)}
+#services .svc__card:hover .svc__action .svc__go,#services .svc__card:focus-visible .svc__action .svc__go{background:#fff;color:#0B72C0;transform:translateX(2px)}
+#services .svc__card--b:hover .svc__action .svc__go,#services .svc__card--b:focus-visible .svc__action .svc__go{background:#fff;transform:translateX(4px)}
+#services .svc__card:hover .svc__art,#services .svc__card:focus-visible .svc__art{transform:translateY(-4px) scale(1.025)}
+#services .svc__art{transition:transform .3s ease}
+#services .svc__feature{grid-column:span 2}
+#services .svc__feature .svc__card{background:linear-gradient(110deg,#C5EDF2,#E5F2FC);border:2px solid #7FD0E0;box-shadow:0 14px 32px rgba(11,79,128,.17);--go:#0B72C0;--go-ink:#fff}
+#services .svc__feature .svc__card h3{font-size:1.4rem}
+#services .svc__feature .svc__card p{max-width:31em;color:#3D5568}
+#services .svc__feature .svc__art{right:54px;width:22%}
+#services .svc__art{filter:drop-shadow(0 14px 12px rgba(11,79,128,.22))}
+.svc__footer{display:flex;justify-content:center;margin-top:30px}
+
+#solutions .niche{--c:#1599F5;--t:#fff;padding:16px;border-color:#D0E7F5;box-shadow:0 8px 24px rgba(11,79,128,.07)}
+#solutions .niche__preview{overflow:hidden;border:1px solid #DCE7F0;border-radius:12px;background:#fff;box-shadow:0 10px 24px rgba(11,79,128,.09)}
+#solutions .niche__browserbar{height:24px;padding:0 10px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #DCE7F0;background:#F7FAFC}
+#solutions .niche__browserbar i{width:7px;height:7px;border-radius:50%;background:#BFE0F7}
+#solutions .niche__browserbar i:first-child{background:#7FD0E0}
+#solutions .niche__preview img{display:block;width:100%;height:auto;aspect-ratio:1080/650;object-fit:cover;object-position:top;transition:transform .35s ease}
+#solutions .niche:hover .niche__preview img,#solutions .niche:focus-within .niche__preview img{transform:scale(1.035)}
+#solutions .niche h3{margin:4px 8px 0}
+#solutions .niche p{margin:0 8px}
+#solutions .niche .niche__go{margin:2px 0 0 3px;padding:8px 12px;border-color:#DCE7F0;background:#E5F2FC}
+#certificates.section{padding:104px 0 116px}
+#certificates .certs__head{margin-bottom:36px}
+#certificates .certs__track{gap:24px;padding-bottom:20px}
+#certificates .cert{width:440px}
+
+.contact-layout h2,.process-head h2{font-size:clamp(1.75rem,3.2vw,2.5rem);margin:12px 0 16px}
+.contact-layout p:not(.label),.process-head p:not(.label){color:var(--text-2);max-width:38em}
+
+.plan{min-width:0}
+.plan h3{min-height:2.6em}
+.plan__for{min-height:3em}
+.plan__price{font-size:1.6rem;white-space:nowrap}
+.plan .btn{margin-top:auto}
+.plan>a:last-child{font-size:.875rem;font-weight:700;text-align:center;text-decoration:none}
+.plan>a:last-child:hover{text-decoration:underline}
+.plan--b>a:last-child{color:#fff}
+.btn--light{color:var(--accent-dark);background:#fff}
+.btn--light:hover{color:var(--accent-strong);background:var(--bg-blue)}
+
+.process-head{margin-bottom:40px}
+.stage__result{background:#fff}
+
+.cta .chosen-package{margin:-8px auto 16px;font-size:.875rem;color:var(--accent-dark)}
+#contact .btn:disabled{opacity:1;cursor:not-allowed}
+.footer__grid{display:grid;grid-template-columns:1fr 1.65fr .55fr;gap:44px;padding:28px 0 34px;border-top:1px solid var(--line)}
+.footer__brand img{display:block;width:150px;height:32px}
+.footer__brand p{max-width:16em;margin:16px 0 0;color:var(--text-2)}
+.footer__services h2{margin:0 0 14px;font-size:1rem}
+.footer__services ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 28px;list-style:none;margin:0;padding:0}
+.footer__side{display:grid;align-content:start;gap:10px}
+.footer a{color:var(--text);text-decoration:none}
+.footer a:hover,.footer a:focus-visible{color:var(--accent-strong);text-decoration:underline}
+.footer__bottom{padding-top:18px;border-top:1px solid var(--line);font-size:.8125rem}
+
+.mobile-actions{display:none}
+@media (max-width:1023px){.footer__grid{grid-template-columns:1fr 2fr;gap:28px}.footer__side{grid-column:2;display:flex;flex-wrap:wrap;gap:12px 20px}}
+@media (max-width:767px){.plan h3,.plan__for{min-height:0}.mobile-actions{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px max(16px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.mobile-actions .btn{min-height:48px;padding:0 8px;font-size:.875rem}.mobile-actions .btn:disabled{opacity:.65;cursor:default}.footer{padding-bottom:92px}}
+@media (max-width:560px){#services .svc__card{min-height:220px}#services .svc__art{top:38px}#services .svc__feature{grid-column:auto}#services .svc__feature .svc__card p{max-width:12em}#services .svc__feature .svc__art{right:12px;top:45px;width:36%}#services .svc__action{right:14px;bottom:14px}.svc__footer .btn{width:100%}.footer__grid{grid-template-columns:1fr;gap:24px}.footer__services ul{grid-template-columns:1fr 1fr}.footer__side{grid-column:auto;display:flex;flex-wrap:wrap;gap:12px 20px}}
+@media (max-width:767px){#certificates.section{padding:72px 0 80px}#certificates .cert{width:88%}}
+@media (prefers-reduced-motion:reduce){#services .svc__action,#services .svc__action .svc__go,#services .svc__art{transition:none}#services .svc__card:hover .svc__action,#services .svc__card:focus-visible .svc__action,#services .svc__card:hover .svc__action .svc__go,#services .svc__card:focus-visible .svc__action .svc__go,#services .svc__card:hover .svc__art,#services .svc__card:focus-visible .svc__art,#services .svc__card--b:hover .svc__action,#services .svc__card--b:focus-visible .svc__action{transform:none}}
+@media (prefers-reduced-motion:reduce){#solutions .niche__preview img{transition:none}#solutions .niche:hover .niche__preview img,#solutions .niche:focus-within .niche__preview img{transform:none}}

@@ -1,1 +1,13 @@
 .playwright-mcp/
+node_modules/
+.npm-cache/
+.browser-profile/
+.mcp-browser-profile/
+.mcp-output/
+preview-*.png
+mcp-*.png
+dist/
+.astro/
+.env
+.env.*
+!.env.example
