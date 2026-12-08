@@ -1,3 +1,12 @@
 [mcp_servers.playwright]
 command = "npx.cmd"
-args = ["-y", "@playwright/mcp@0.0.86"]
+args = [
+  "-y", "@playwright/mcp@0.0.86",
+  "--browser", "chrome",
+  "--isolated",
+  "--viewport-size", "1440,1000",
+  "--output-dir", "C:/Users/vital/work/Web/.mcp-output"
+]
+cwd = "C:/Users/vital/work/Web"
+startup_timeout_sec = 60
+tool_timeout_sec = 120
