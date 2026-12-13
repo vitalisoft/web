@@ -4,6 +4,7 @@ node_modules/
 .browser-profile/
 .mcp-browser-profile/
 .mcp-output/
+/backups/
 preview-*.png
 mcp-*.png
 dist/
