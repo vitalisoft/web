@@ -1,16 +1,21 @@
 /* Дополнения к точной копии стилей landing/styles.css для текущей главной. */
+.art__tag--b{right:-18%}
+@media (max-width:767px){.art__tag--b{right:0;top:6%}}
 #services .svc__card{min-height:240px}
-@media (min-width:768px){#services .svc__lead{text-align:justify}}
+@media (min-width:768px){#services .svc__lead{max-width:none;text-align:justify}}
 #services .svc__site-types{display:grid;gap:5px;max-width:60%;list-style:none;margin:0;padding:0;color:var(--text-2);font-size:.9375rem;line-height:1.35}
 #services .svc__site-types a{color:var(--accent-dark);text-decoration:underline;text-underline-offset:3px}
 #services .svc__site-types a:hover{color:var(--accent-strong)}
 #services .svc__card--seo .svc__site-types a{color:#fff}
 #services .svc__card--seo .svc__site-types a:hover{color:#D9F0FF}
-#services .svc__card--sites:focus-within .svc__action,#services .svc__card--seo:focus-within .svc__action{box-shadow:0 10px 24px rgba(11,79,128,.19)}
+#services article.svc__card:focus-within .svc__action{box-shadow:0 10px 24px rgba(11,79,128,.19)}
+#services article.svc__card .svc__action{text-decoration:none}
+#services article.svc__card .svc__action .svc__more{text-decoration:none}
+#services .svc__card--sites:focus-within .svc__action,#services .svc__card--seo:focus-within .svc__action,#services .svc__card--ads:focus-within .svc__action{box-shadow:0 10px 24px rgba(11,79,128,.19)}
 #services .svc__art{right:12px;top:24px;bottom:auto;width:36%}
 #services .svc__action{position:absolute;right:20px;bottom:16px;display:inline-flex;align-items:center;gap:12px;min-height:44px;padding:3px 4px 3px 17px;border:1px solid #D4E5F1;border-radius:999px;background:rgba(255,255,255,.96);color:#075D9F;box-shadow:0 6px 16px rgba(11,79,128,.1);font-size:.875rem;font-weight:700;line-height:1;transition:transform .25s ease,background-color .25s ease,color .25s ease,box-shadow .25s ease}
-#services .svc__card--sites .svc__action,#services .svc__card--seo .svc__action{text-decoration:none}
-#services .svc__card--sites .svc__action .svc__more,#services .svc__card--seo .svc__action .svc__more{text-decoration:underline}
+#services .svc__card--sites .svc__action,#services .svc__card--seo .svc__action,#services .svc__card--ads .svc__action{text-decoration:none}
+#services .svc__card--sites .svc__action .svc__more,#services .svc__card--seo .svc__action .svc__more,#services .svc__card--ads .svc__action .svc__more{text-decoration:none}
 #services .svc__action .svc__go{position:static;flex:none;width:36px;height:36px;border:0;background:#E5F2FC;color:#075D9F;transition:transform .25s ease,background-color .25s ease,color .25s ease}
 #services .svc__card:hover .svc__action,#services .svc__card:focus-visible .svc__action{transform:translateY(-3px);box-shadow:0 10px 24px rgba(11,79,128,.19)}
 #services .svc__card:not(.svc__card--b):hover .svc__action,#services .svc__card:not(.svc__card--b):focus-visible .svc__action{background:#0B72C0;color:#fff}
@@ -37,6 +42,7 @@
 #solutions .niche h3{margin:4px 8px 0}
 #solutions .niche p{margin:0 8px}
 #solutions .niche .niche__go{margin:2px 0 0 3px;padding:8px 12px;border-color:#DCE7F0;background:#E5F2FC}
+#solutions .niche .niche__go:hover,#solutions .niche .niche__go:focus-visible{background:#075D9F;border-color:#075D9F;color:#fff}
 #certificates.section{padding:104px 0 116px}
 #certificates .certs__head{margin-bottom:36px}
 #certificates .certs__track{gap:24px;padding-bottom:20px}
@@ -82,6 +88,28 @@
 }
 @media (max-width:767px){.plan h3,.plan__for{min-height:0}.mobile-actions{position:fixed;z-index:9;left:0;right:0;bottom:0;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:8px max(16px,env(safe-area-inset-left)) max(8px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-right));background:rgba(255,255,255,.97);border-top:1px solid var(--line)}.mobile-actions .btn{min-height:48px;padding:0 8px;font-size:.875rem}.mobile-actions .btn:disabled{opacity:.65;cursor:default}.footer{padding-bottom:92px}}
 @media (max-width:560px){#services .svc__card{min-height:220px}#services .svc__art{top:38px}#services .svc__feature{grid-column:auto}#services .svc__feature .svc__card p{max-width:12em}#services .svc__feature .svc__art{right:12px;top:45px;width:36%}#services .svc__action{right:14px;bottom:14px}.svc__footer .btn{width:100%}.footer__grid{grid-template-columns:1fr;gap:24px}.footer__services ul{grid-template-columns:1fr 1fr}.footer__side{grid-column:auto;display:flex;flex-wrap:wrap;gap:12px 20px}}
+@media (max-width:560px){#services .svc__card--bots{min-height:270px}}
+@media (max-width:560px){#services .svc__card--automation{min-height:250px}}
 @media (max-width:767px){#certificates.section{padding:72px 0 80px}#certificates .cert{width:88%}}
 @media (prefers-reduced-motion:reduce){#services .svc__action,#services .svc__action .svc__go,#services .svc__art{transition:none}#services .svc__card:hover .svc__action,#services .svc__card:focus-visible .svc__action,#services .svc__card:hover .svc__action .svc__go,#services .svc__card:focus-visible .svc__action .svc__go,#services .svc__card:hover .svc__art,#services .svc__card:focus-visible .svc__art,#services .svc__card--b:hover .svc__action,#services .svc__card--b:focus-visible .svc__action{transform:none}}
 @media (prefers-reduced-motion:reduce){#solutions .niche__preview img{transition:none}#solutions .niche:hover .niche__preview img,#solutions .niche:focus-within .niche__preview img{transform:none}}
+
+/* Отклик карточек ниже первого экрана; иллюстрация героя остаётся статичной. */
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+  .btn:not(:disabled){transition:transform .22s ease,box-shadow .22s ease,background-color .2s,border-color .2s,color .2s}
+  .btn:not(:disabled):hover,.btn:not(:disabled):focus-visible{transform:translateY(-3px);box-shadow:0 9px 20px rgba(11,79,128,.18)}
+  .hero .btn:not(:disabled){transition:background-color .2s,border-color .2s,color .2s}
+  .hero .btn:not(:disabled):hover,.hero .btn:not(:disabled):focus-visible{transform:none;box-shadow:none}
+  #solutions .niche,.plan,.why__tile,.why__points li,.why__chips .chip,.stage,.stage__result,#certificates .cert,.faq details,.cta,.certs__btn{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background-color .28s ease}
+  #solutions .niche:hover,#solutions .niche:focus-within,.plan:not(.plan--b):hover,.plan:not(.plan--b):focus-within,.why__chips .chip:hover,#certificates .cert:hover{transform:translateY(-5px);box-shadow:0 15px 28px rgba(11,79,128,.14)}
+  .plan--b:hover,.plan--b:focus-within{transform:translateY(-19px);box-shadow:0 24px 44px rgba(11,79,128,.3)}
+  .why__tile:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:16px 16px 0 -2px var(--accent)}
+  .why__points li:hover{transform:translateX(4px)}
+  .stage:hover{background:rgba(229,242,252,.55)}
+  .stage:hover .stage__result{transform:translateX(6px);box-shadow:0 8px 18px rgba(11,79,128,.09)}
+  .faq details:hover{background:var(--bg-blue)}
+  .cta:hover{box-shadow:0 16px 34px rgba(11,79,128,.12)}
+  .certs__btn:not(:disabled):hover{transform:translateY(-2px)}
+}
+@media (hover:hover) and (prefers-reduced-motion:no-preference) and (max-width:1023px){.plan--b:hover,.plan--b:focus-within{transform:translateY(-5px)}}
+@media (prefers-reduced-motion:reduce){#services .svc__card:hover,#services .svc__card:focus-within{transform:none}}

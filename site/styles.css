@@ -206,8 +206,10 @@ p{margin:0}
 .chip--1{background:#E5F2FC}.chip--2{background:#fff}.chip--3{background:#D3F0F4}.chip--4{background:#fff}.chip--5{background:#E5F2FC}.chip--6{background:#D3F0F4}
 @media (max-width:1023px){.why{grid-template-columns:1fr;gap:40px}.why__tools{max-width:420px}.why__badge{order:-1}}
 @media (max-width:640px){.why__points{grid-template-columns:1fr}.why__tile{width:160px;height:160px}.why__tile img{width:72px;height:72px}}
-.chip{min-height:92px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:center}
+.chip{min-height:112px;display:flex;flex-direction:column;gap:8px;align-items:center;justify-content:flex-start;padding:14px 10px}
 .chip svg{width:34px;height:34px}
+.chip span{line-height:1.35}
+.chip--1 svg{width:44px}
 
 /* ниши: цветные карточки с иконками */
 .niche{--c:#1599F5;--t:#E5F2FC;background:var(--t);border:1px solid transparent;border-radius:18px;padding:26px;gap:12px;transition:transform .25s ease,box-shadow .25s ease,border-color .25s}
