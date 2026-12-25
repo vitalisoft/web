@@ -1,6 +1,21 @@
 /* Дополнения к точной копии стилей landing/styles.css для текущей главной. */
 .art__tag--b{right:-18%}
 @media (max-width:767px){.art__tag--b{right:0;top:6%}}
+
+/* Отдельные HTML-слои позволяют анимировать SVG без пересчёта его геометрии. */
+.hero-art { position: relative; }
+.hero-art__base { display: block; width: 100%; height: auto; }
+.hero-art .tile {
+  position: absolute;
+  width: 35.714286%;
+  height: 35.714286%;
+}
+.hero-art .tile svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.hero-art .tile--1, .hero-art .tile--3 { left: 9.52381%; }
+.hero-art .tile--2, .hero-art .tile--4 { left: 54.761905%; }
+.hero-art .tile--1, .hero-art .tile--2 { top: 9.52381%; }
+.hero-art .tile--3, .hero-art .tile--4 { top: 54.761905%; }
+
 #services .svc__card{min-height:240px}
 @media (min-width:768px){#services .svc__lead{max-width:none;text-align:justify}}
 #services .svc__site-types{display:grid;gap:5px;max-width:60%;list-style:none;margin:0;padding:0;color:var(--text-2);font-size:.9375rem;line-height:1.35}
@@ -51,7 +66,9 @@
 #certificates .cert{width:440px}
 
 .contact-layout h2,.process-head h2{font-size:clamp(1.75rem,3.2vw,2.5rem);margin:12px 0 16px}
-.contact-layout p:not(.label),.process-head p:not(.label){color:var(--text-2);max-width:38em}
+.contact-layout p:not(.label),.process-head p:not(.label){color:var(--text-2)}
+.contact-layout p:not(.label){max-width:38em}
+@media (min-width:768px){.process-head p:not(.label){text-align:justify}}
 
 .plan{min-width:0}
 .plan h3{min-height:2.6em}
@@ -66,6 +83,8 @@
 
 .process-head{margin-bottom:40px}
 .stage__result{background:#fff}
+#process .stage__lead,#process .stage__result{max-width:none}
+@media (min-width:768px){#process .stage__lead{text-align:justify}}
 
 .cta .chosen-package{margin:-8px auto 16px;font-size:.875rem;color:var(--accent-dark)}
 #contact .btn:disabled{opacity:1;cursor:not-allowed}
@@ -96,17 +115,117 @@
 @media (prefers-reduced-motion:reduce){#services .svc__action,#services .svc__action .svc__go,#services .svc__art{transition:none}#services .svc__card:hover .svc__action,#services .svc__card:focus-visible .svc__action,#services .svc__card:hover .svc__action .svc__go,#services .svc__card:focus-visible .svc__action .svc__go,#services .svc__card:hover .svc__art,#services .svc__card:focus-visible .svc__art,#services .svc__card--b:hover .svc__action,#services .svc__card--b:focus-visible .svc__action{transform:none}}
 @media (prefers-reduced-motion:reduce){#solutions .niche__preview img{transition:none}#solutions .niche:hover .niche__preview img,#solutions .niche:focus-within .niche__preview img{transform:none}}
 
-/* Отклик карточек ниже первого экрана; иллюстрация героя остаётся статичной. */
+/* Масштаб не меняет раскладку и сохраняет отдельный отклик на наведение. */
+@keyframes tool-pulse {
+  0%, 33.333333%, 100% { scale: 1; }
+  16.666667% { scale: 1.08; }
+}
+
+@keyframes hero-pulse {
+  0%, 50%, 100% { scale: 1; }
+  25% { scale: var(--pulse-scale, 1.08); }
+}
+
+@keyframes hero-tag-fade {
+  0%, 50%, 100% { opacity: 0; }
+  25% { opacity: 1; }
+}
+
+@keyframes brand-sway {
+  0%, 100% { rotate: -1.5deg; scale: 1; }
+  50% { rotate: 1.5deg; scale: 1.03; }
+}
+
+@keyframes stage-reveal {
+  from { opacity: 0; translate: 0 20px; }
+  to { opacity: 1; translate: 0 0; }
+}
+
+@keyframes stage-number-pop {
+  0% { opacity: 0; scale: .7; rotate: -12deg; }
+  65% { opacity: 1; scale: 1.12; rotate: 4deg; }
+  100% { opacity: 1; scale: 1; rotate: 0deg; }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .hero-art .tile, .hero .art__tag, .why__chips .chip, .why__badge .why__tile, .why__points .why__ok {
+    translate: calc(var(--parallax-x, 0px) * var(--parallax-depth, 1)) calc(var(--parallax-y, 0px) * var(--parallax-depth, 1));
+  }
+  .why__points .why__ok {
+    --pulse-scale: 1.06;
+    animation: hero-pulse 6s ease-in-out infinite paused;
+    transition: translate .8s ease-out, transform .28s ease;
+  }
+  .why__points li:nth-child(1) .why__ok { --parallax-depth: .3; }
+  .why__points li:nth-child(2) .why__ok { --parallax-depth: .6; animation-delay: 1.5s; }
+  .why__points li:nth-child(3) .why__ok { --parallax-depth: .4; animation-delay: 3s; }
+  .why__points li:nth-child(4) .why__ok { --parallax-depth: .5; animation-delay: 4.5s; }
+  #process .stage.reveal-ready {
+    opacity: 0;
+    translate: 0 20px;
+  }
+  #process .stage.reveal-ready.is-revealed {
+    animation: stage-reveal .8s cubic-bezier(.22,.61,.36,1) var(--reveal-delay, 0ms) both;
+  }
+  #process .stage.reveal-ready.is-revealed .stage__num::before {
+    animation: stage-number-pop .72s cubic-bezier(.22,.61,.36,1) calc(var(--reveal-delay, 0ms) + 80ms) both;
+  }
+  .why__badge .why__tile {
+    --parallax-depth: .6;
+    animation: brand-sway 6s ease-in-out infinite paused;
+    transition: translate .8s ease-out, transform .28s ease, box-shadow .28s ease;
+  }
+  .why__chips .chip {
+    animation: tool-pulse 9s ease-in-out infinite paused;
+    transition: translate .8s ease-out, transform .28s ease, box-shadow .28s ease, border-color .28s ease, background-color .28s ease;
+  }
+  .why__chips .chip:nth-child(1) { --parallax-depth: .35; }
+  .why__chips .chip:nth-child(2) { --parallax-depth: .7; }
+  .why__chips .chip:nth-child(3) { --parallax-depth: .5; }
+  .why__chips .chip:nth-child(4) { --parallax-depth: .9; }
+  .why__chips .chip:nth-child(5) { --parallax-depth: .65; }
+  .why__chips .chip:nth-child(2) { animation-delay: 1.5s; }
+  .why__chips .chip:nth-child(3) { animation-delay: 3s; }
+  .why__chips .chip:nth-child(4) { animation-delay: 4.5s; }
+  .why__chips .chip:nth-child(5) { animation-delay: 6s; }
+  .why__chips .chip:nth-child(6) { animation-delay: 7.5s; }
+  .hero-art .tile {
+    transition: translate .8s ease-out, transform .45s cubic-bezier(.2,.8,.2,1), filter .3s;
+  }
+  .hero .art__tag {
+    transition: translate 1s ease-out;
+    --parallax-depth: -.6;
+  }
+  .hero-art .tile--1 { --parallax-depth: .45; }
+  .hero-art .tile--2 { --parallax-depth: .8; }
+  .hero-art .tile--3 { --parallax-depth: .6; }
+  .hero-art .tile--2, .hero .art__tag--b { --hero-delay: 1.5s; }
+  .hero-art .tile--3, .hero .art__tag--c { --hero-delay: 3s; }
+  .hero-art .tile--4, .hero .art__tag--d { --hero-delay: 4.5s; }
+  .hero-art.is-animating .tile {
+    animation: hero-pulse 6s ease-in-out infinite both;
+    animation-delay: var(--hero-delay, 0s);
+  }
+  .hero-art.is-animating ~ .art__tag {
+    animation: hero-tag-fade 6s ease-in-out infinite both;
+    animation-delay: var(--hero-delay, 0s);
+  }
+  .why__badge.is-animating .why__tile,
+  .why__points.is-animating .why__ok,
+  .why__chips.is-animating .chip { animation-play-state: running; }
+}
+
+/* Отклик карточек и кнопок ниже первого экрана. */
 @media (hover:hover) and (prefers-reduced-motion:no-preference){
   .btn:not(:disabled){transition:transform .22s ease,box-shadow .22s ease,background-color .2s,border-color .2s,color .2s}
   .btn:not(:disabled):hover,.btn:not(:disabled):focus-visible{transform:translateY(-3px);box-shadow:0 9px 20px rgba(11,79,128,.18)}
   .hero .btn:not(:disabled){transition:background-color .2s,border-color .2s,color .2s}
   .hero .btn:not(:disabled):hover,.hero .btn:not(:disabled):focus-visible{transform:none;box-shadow:none}
-  #solutions .niche,.plan,.why__tile,.why__points li,.why__chips .chip,.stage,.stage__result,#certificates .cert,.faq details,.cta,.certs__btn{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background-color .28s ease}
+  #solutions .niche,.plan,.why__tile,.stage,.stage__result,#certificates .cert,.faq details,.cta,.certs__btn{transition:transform .28s ease,box-shadow .28s ease,border-color .28s ease,background-color .28s ease}
   #solutions .niche:hover,#solutions .niche:focus-within,.plan:not(.plan--b):hover,.plan:not(.plan--b):focus-within,.why__chips .chip:hover,#certificates .cert:hover{transform:translateY(-5px);box-shadow:0 15px 28px rgba(11,79,128,.14)}
   .plan--b:hover,.plan--b:focus-within{transform:translateY(-19px);box-shadow:0 24px 44px rgba(11,79,128,.3)}
   .why__tile:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:16px 16px 0 -2px var(--accent)}
-  .why__points li:hover{transform:translateX(4px)}
+  .why__points li:hover .why__ok{transform:translateX(4px)}
   .stage:hover{background:rgba(229,242,252,.55)}
   .stage:hover .stage__result{transform:translateX(6px);box-shadow:0 8px 18px rgba(11,79,128,.09)}
   .faq details:hover{background:var(--bg-blue)}
