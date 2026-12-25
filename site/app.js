@@ -36,7 +36,7 @@
     chosen.textContent = 'Выбран пакет: ' + selectedPackage;
   }
 
-  const animatedBlocks = document.querySelectorAll('.why__chips, .hero-art, .why__badge, .why__points');
+  const animatedBlocks = document.querySelectorAll('.why__chips, .hero-art, .why__badge');
   if (animatedBlocks.length && 'IntersectionObserver' in window) {
     const visibleBlocks = new Set();
     const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -109,6 +109,38 @@
     else window.addEventListener('load', observeMotion, {once: true});
     document.addEventListener('visibilitychange', updateMotion);
   }
+
+  const pointMotion = window.matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  document.querySelectorAll('.why__points li').forEach(point => {
+    const icon = point.querySelector('.why__ok');
+    if (!icon) return;
+    let frame = 0;
+    let pointerX = 0;
+    let pointerY = 0;
+    const updateIcon = () => {
+      frame = 0;
+      if (!pointMotion.matches) return;
+      const rect = point.getBoundingClientRect();
+      const x = Math.max(-5, Math.min(5, ((pointerX - rect.left) / rect.width * 2 - 1) * 5));
+      const y = Math.max(-5, Math.min(5, ((pointerY - rect.top) / rect.height * 2 - 1) * 5));
+      icon.style.setProperty('--icon-x', x.toFixed(2) + 'px');
+      icon.style.setProperty('--icon-y', y.toFixed(2) + 'px');
+    };
+    const resetIcon = () => {
+      cancelAnimationFrame(frame);
+      frame = 0;
+      icon.style.removeProperty('--icon-x');
+      icon.style.removeProperty('--icon-y');
+    };
+    point.addEventListener('pointermove', event => {
+      if (event.pointerType !== 'mouse' || !pointMotion.matches) return;
+      pointerX = event.clientX;
+      pointerY = event.clientY;
+      if (!frame) frame = requestAnimationFrame(updateIcon);
+    }, {passive: true});
+    point.addEventListener('pointerleave', resetIcon);
+    pointMotion.addEventListener('change', resetIcon);
+  });
 
   const stages = document.querySelectorAll('#process .stage');
   if (stages.length && 'IntersectionObserver' in window) {

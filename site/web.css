@@ -123,7 +123,7 @@
 
 @keyframes hero-pulse {
   0%, 50%, 100% { scale: 1; }
-  25% { scale: var(--pulse-scale, 1.08); }
+  25% { scale: 1.08; }
 }
 
 @keyframes hero-tag-fade {
@@ -148,18 +148,9 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .hero-art .tile, .hero .art__tag, .why__chips .chip, .why__badge .why__tile, .why__points .why__ok {
+  .hero-art .tile, .hero .art__tag, .why__chips .chip, .why__badge .why__tile {
     translate: calc(var(--parallax-x, 0px) * var(--parallax-depth, 1)) calc(var(--parallax-y, 0px) * var(--parallax-depth, 1));
   }
-  .why__points .why__ok {
-    --pulse-scale: 1.06;
-    animation: hero-pulse 6s ease-in-out infinite paused;
-    transition: translate .8s ease-out, transform .28s ease;
-  }
-  .why__points li:nth-child(1) .why__ok { --parallax-depth: .3; }
-  .why__points li:nth-child(2) .why__ok { --parallax-depth: .6; animation-delay: 1.5s; }
-  .why__points li:nth-child(3) .why__ok { --parallax-depth: .4; animation-delay: 3s; }
-  .why__points li:nth-child(4) .why__ok { --parallax-depth: .5; animation-delay: 4.5s; }
   #process .stage.reveal-ready {
     opacity: 0;
     translate: 0 20px;
@@ -211,7 +202,6 @@
     animation-delay: var(--hero-delay, 0s);
   }
   .why__badge.is-animating .why__tile,
-  .why__points.is-animating .why__ok,
   .why__chips.is-animating .chip { animation-play-state: running; }
 }
 
@@ -225,7 +215,8 @@
   #solutions .niche:hover,#solutions .niche:focus-within,.plan:not(.plan--b):hover,.plan:not(.plan--b):focus-within,.why__chips .chip:hover,#certificates .cert:hover{transform:translateY(-5px);box-shadow:0 15px 28px rgba(11,79,128,.14)}
   .plan--b:hover,.plan--b:focus-within{transform:translateY(-19px);box-shadow:0 24px 44px rgba(11,79,128,.3)}
   .why__tile:hover{transform:translateY(-5px) rotate(-2deg);box-shadow:16px 16px 0 -2px var(--accent)}
-  .why__points li:hover .why__ok{transform:translateX(4px)}
+  .why__points .why__ok{translate:var(--icon-x,0px) var(--icon-y,0px);transition:scale .35s ease-in-out,translate .35s ease-out}
+  .why__points li:hover .why__ok{scale:1.12}
   .stage:hover{background:rgba(229,242,252,.55)}
   .stage:hover .stage__result{transform:translateX(6px);box-shadow:0 8px 18px rgba(11,79,128,.09)}
   .faq details:hover{background:var(--bg-blue)}
