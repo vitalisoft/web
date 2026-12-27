@@ -13,3 +13,21 @@ dist/
 .env.*
 !.env.example
 debug.log
+
+# Локальные настройки, системные файлы и резервные Git-архивы.
+.DS_Store
+._*
+Thumbs.db
+Desktop.ini
+settings.local.json
+*.bundle
+
+# Закрытые ключи и файлы с учётными данными.
+id_rsa
+id_ed25519
+credentials
+secrets.json
+*.pem
+*.key
+*.p12
+*.pfx

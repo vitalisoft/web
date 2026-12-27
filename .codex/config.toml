@@ -5,8 +5,7 @@ args = [
   "--browser", "chrome",
   "--isolated",
   "--viewport-size", "1440,1000",
-  "--output-dir", "C:/Users/vital/work/Web/.mcp-output"
+  "--output-dir", ".mcp-output"
 ]
-cwd = "C:/Users/vital/work/Web"
 startup_timeout_sec = 60
 tool_timeout_sec = 120
