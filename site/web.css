@@ -54,11 +54,11 @@
 #solutions .niche__browserbar{height:24px;padding:0 10px;display:flex;align-items:center;gap:5px;border-bottom:1px solid #DCE7F0;background:#F7FAFC}
 #solutions .niche__browserbar i{width:7px;height:7px;border-radius:50%;background:#BFE0F7}
 #solutions .niche__browserbar i:first-child{background:#7FD0E0}
-#solutions .niche__preview img{display:block;width:100%;height:auto;aspect-ratio:1080/650;object-fit:cover;object-position:top;transition:transform .35s ease}
+#solutions .niche__preview img{display:block;width:100%;height:auto;aspect-ratio:1080/570;object-fit:cover;object-position:top;transition:transform .35s ease}
 #solutions .niche:hover .niche__preview img,#solutions .niche:focus-within .niche__preview img{transform:scale(1.035)}
 #solutions .niche h3{margin:4px 8px 0}
 #solutions .niche p{margin:0 8px}
-#solutions .niche .niche__go{margin:2px 0 0 3px;padding:8px 12px;border-color:#DCE7F0;background:#E5F2FC}
+#solutions .niche .niche__go{margin:auto 8px 0;padding:8px 12px;border-color:#DCE7F0;background:#E5F2FC}
 #solutions .niche .niche__go:hover,#solutions .niche .niche__go:focus-visible{background:#075D9F;border-color:#075D9F;color:#fff}
 #certificates.section{padding:104px 0 116px}
 #certificates .certs__head{margin-bottom:36px}
