@@ -22,6 +22,7 @@
         menuButton.focus();
       }
     });
+    document.documentElement.classList.add('nav-ready');
   }
 
   const chosen = document.getElementById('chosen-package');
